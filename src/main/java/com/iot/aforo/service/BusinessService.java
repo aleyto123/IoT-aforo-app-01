@@ -23,8 +23,8 @@ public class BusinessService {
                 .orElseThrow(() -> new IllegalArgumentException("Negocio no encontrado con id: " + id));
     }
 
-    public Business createBusiness(String name, int maxCapacity, int minCapacityProfit) {
-        Business business = new Business(name, maxCapacity, minCapacityProfit);
+    public Business createBusiness(String name, int maxCapacity, int minCapacityProfit, String department) {
+        Business business = new Business(name, maxCapacity, minCapacityProfit, department);
         return businessRepository.save(business);
     }
 

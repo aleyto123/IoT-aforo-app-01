@@ -216,13 +216,14 @@ createBusinessForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('biz-name').value.trim();
     const maxCapacity = parseInt(document.getElementById('biz-max').value);
+    const department = document.getElementById('biz-department').value;
     const minCapacityProfit = parseInt(document.getElementById('biz-min').value);
     
     try {
         const response = await fetch(`${API_BASE}/api/admin/businesses`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, maxCapacity, minCapacityProfit })
+            body: JSON.stringify({ name, maxCapacity, department, minCapacityProfit })
         });
         
         if (response.ok) {

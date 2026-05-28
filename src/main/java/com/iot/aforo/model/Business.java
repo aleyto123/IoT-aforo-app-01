@@ -17,6 +17,7 @@ public class Business {
     private String name;
     private int maxCapacity;
     private int minCapacityProfit;
+    private String department;
     private int currentCount;
     private int totalEntriesToday;
     private int totalExitsToday;
@@ -25,9 +26,14 @@ public class Business {
     }
 
     public Business(String name, int maxCapacity, int minCapacityProfit) {
+        this(name, maxCapacity, minCapacityProfit, null);
+    }
+
+    public Business(String name, int maxCapacity, int minCapacityProfit, String department) {
         this.name = name;
         this.maxCapacity = maxCapacity;
         this.minCapacityProfit = minCapacityProfit;
+        this.department = department;
         this.currentCount = 0;
         this.totalEntriesToday = 0;
         this.totalExitsToday = 0;
@@ -64,6 +70,14 @@ public class Business {
 
     public void setMinCapacityProfit(int minCapacityProfit) {
         this.minCapacityProfit = minCapacityProfit;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
     }
 
     public int getCurrentCount() {

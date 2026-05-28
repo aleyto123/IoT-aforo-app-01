@@ -40,8 +40,9 @@ public class AdminController {
         String name = (String) body.get("name");
         int maxCapacity = (int) body.get("maxCapacity");
         int minCapacityProfit = (int) body.get("minCapacityProfit");
+        String department = (String) body.get("department");
         
-        Business business = businessService.createBusiness(name, maxCapacity, minCapacityProfit);
+        Business business = businessService.createBusiness(name, maxCapacity, minCapacityProfit, department);
         return ResponseEntity.ok(business);
     }
 
